@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://guk2brg4q0pw"]
+
+[ext_resource type="Texture2D" uid="uid://bv1ojxoeemwp7" path="res://scenes/selection_component/sprite_sheets/Ore_Types_1.png" id="1_86hm0"]
+[ext_resource type="Script" uid="uid://b6jkume8i83kk" path="res://scenes/selection_component/ore_node.gd" id="1_yp15o"]
+[ext_resource type="PackedScene" uid="uid://bxsdfk2jb4wm0" path="res://scenes/selection_component/selection_component.tscn" id="3_uyodn"]
+
+[node name="OreNode" type="Node2D"]
+script = ExtResource("1_yp15o")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_86hm0")
+region_enabled = true
+region_rect = Rect2(1, 0, 21, 20)
+
+[node name="FocusHitbox" type="Control" parent="Sprite2D"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.5
+offset_top = -10.0
+offset_right = -10.5
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_mode = 2
+
+[node name="SelectionComponent" parent="Sprite2D/FocusHitbox" instance=ExtResource("3_uyodn")]
+layout_mode = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)

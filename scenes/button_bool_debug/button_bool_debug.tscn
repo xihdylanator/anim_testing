@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://bo3y2f5cp4mr5"]
+
+[ext_resource type="Script" uid="uid://ir1crntr1fed" path="res://scenes/button_bool_debug/button_bool_debug.gd" id="1_4gtd0"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
+
+[node name="Button" type="Button" parent="."]
+offset_right = 30.0
+offset_bottom = 8.0
+script = ExtResource("1_4gtd0")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

@@ -1,0 +1,157 @@
+[gd_scene load_steps=19 format=3 uid="uid://ppp1timw4qps"]
+
+[ext_resource type="Script" uid="uid://2uj0u03vo3u4" path="res://anim.gd" id="1_u2b38"]
+[ext_resource type="Texture2D" uid="uid://du1tsvj47603t" path="res://scenes/goblin_ranged/sprite_sheets/goblin_range_attack.png" id="2_rqn84"]
+[ext_resource type="Texture2D" uid="uid://dqjlvc0tgy0mx" path="res://scenes/goblin_ranged/sprite_sheets/goblin_range_hurt.png" id="3_mcn71"]
+[ext_resource type="Texture2D" uid="uid://bdtp2bftrvvub" path="res://scenes/goblin_ranged/sprite_sheets/goblin_range_idle.png" id="4_a2yto"]
+[ext_resource type="Texture2D" uid="uid://cepcp80vxmw8l" path="res://scenes/goblin_ranged/sprite_sheets/arrow.png" id="5_c7var"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xj2ee"]
+atlas = ExtResource("2_rqn84")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4a0hh"]
+atlas = ExtResource("2_rqn84")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uusm1"]
+atlas = ExtResource("2_rqn84")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rdgs3"]
+atlas = ExtResource("2_rqn84")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pitod"]
+atlas = ExtResource("2_rqn84")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25my7"]
+atlas = ExtResource("2_rqn84")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t64c7"]
+atlas = ExtResource("3_mcn71")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d7xrr"]
+atlas = ExtResource("3_mcn71")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_va85m"]
+atlas = ExtResource("4_a2yto")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hj4vf"]
+atlas = ExtResource("4_a2yto")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lcdhw"]
+atlas = ExtResource("4_a2yto")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aboc5"]
+atlas = ExtResource("4_a2yto")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7mycd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xj2ee")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4a0hh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uusm1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rdgs3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pitod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25my7")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t64c7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d7xrr")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_va85m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hj4vf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lcdhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aboc5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="GoblinRanged" type="Node2D" node_paths=PackedStringArray("anim", "projectile_sprite", "attack_button", "hurt_button")]
+script = ExtResource("1_u2b38")
+anim = NodePath("AnimatedSprite2D")
+projectile_sprite = NodePath("Sprite2D")
+attack_button = NodePath("Attack")
+hurt_button = NodePath("Hurt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_7mycd")
+animation = &"attack"
+autoplay = "idle"
+frame = 2
+frame_progress = 0.4771433
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-58, 8)
+scale = Vector2(4, 4)
+texture = ExtResource("5_c7var")
+region_enabled = true
+region_rect = Rect2(0, 0, 13, 10)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Attack" type="Button" parent="."]
+offset_left = 139.0
+offset_top = 20.0
+offset_right = 149.0
+offset_bottom = 30.0
+scale = Vector2(3, 3)
+theme_override_font_sizes/font_size = 12
+action_mode = 0
+text = "Attack"
+
+[node name="Hurt" type="Button" parent="."]
+offset_left = 139.0
+offset_top = -74.0
+offset_right = 163.0
+offset_bottom = -50.0
+scale = Vector2(3, 3)
+theme_override_font_sizes/font_size = 12
+action_mode = 0
+text = "Hurt"
+
+[connection signal="pressed" from="Attack" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="Hurt" to="." method="_on_hurt_pressed"]

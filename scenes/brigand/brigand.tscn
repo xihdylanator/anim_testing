@@ -1,0 +1,133 @@
+[gd_scene load_steps=16 format=3 uid="uid://ev4kc630dp0m"]
+
+[ext_resource type="Script" uid="uid://2uj0u03vo3u4" path="res://anim.gd" id="1_b41jt"]
+[ext_resource type="Texture2D" uid="uid://bh3tl42yvo8vq" path="res://scenes/brigand/sprite_sheets/Brigand_attack.png" id="2_gdwlh"]
+[ext_resource type="Texture2D" uid="uid://doie16wygyk4h" path="res://scenes/brigand/sprite_sheets/Brigand_hurt.png" id="3_gtjvu"]
+[ext_resource type="Texture2D" uid="uid://du21j0se1u2pn" path="res://scenes/brigand/sprite_sheets/Brigand_idle.png" id="4_b54al"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7mycd"]
+atlas = ExtResource("2_gdwlh")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_272bh"]
+atlas = ExtResource("2_gdwlh")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vw27"]
+atlas = ExtResource("2_gdwlh")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kek77"]
+atlas = ExtResource("2_gdwlh")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c57u"]
+atlas = ExtResource("3_gtjvu")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efxa6"]
+atlas = ExtResource("3_gtjvu")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xm2m"]
+atlas = ExtResource("4_b54al")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h2yge"]
+atlas = ExtResource("4_b54al")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1bvp3"]
+atlas = ExtResource("4_b54al")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lquwl"]
+atlas = ExtResource("4_b54al")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7mycd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7mycd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_272bh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vw27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kek77")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4c57u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efxa6")
+}],
+"loop": false,
+"name": &"hurt",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xm2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h2yge")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1bvp3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lquwl")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Brigand" type="Node2D" node_paths=PackedStringArray("anim", "attack_button", "hurt_button")]
+script = ExtResource("1_b41jt")
+anim = NodePath("AnimatedSprite2D")
+attack_button = NodePath("Attack")
+hurt_button = NodePath("Hurt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_7mycd")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.5299853
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Attack" type="Button" parent="."]
+offset_left = 139.0
+offset_top = 20.0
+offset_right = 149.0
+offset_bottom = 30.0
+scale = Vector2(3, 3)
+theme_override_font_sizes/font_size = 12
+action_mode = 0
+text = "Attack"
+
+[node name="Hurt" type="Button" parent="."]
+offset_left = 139.0
+offset_top = -74.0
+offset_right = 163.0
+offset_bottom = -50.0
+scale = Vector2(3, 3)
+theme_override_font_sizes/font_size = 12
+action_mode = 0
+text = "Hurt"
+
+[connection signal="pressed" from="Attack" to="." method="_on_attack_pressed"]
+[connection signal="pressed" from="Hurt" to="." method="_on_hurt_pressed"]

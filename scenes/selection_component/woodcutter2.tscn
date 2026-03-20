@@ -1,0 +1,84 @@
+[gd_scene load_steps=10 format=3 uid="uid://c0dcbhhxp0d0g"]
+
+[ext_resource type="Script" uid="uid://c6qexta1b1ii2" path="res://scenes/selection_component/woodcutter_2.gd" id="1_c6wgx"]
+[ext_resource type="Texture2D" uid="uid://bsm10q02akxh8" path="res://scenes/selection_component/sprite_sheets/Woodcutter_all.png" id="1_s225x"]
+[ext_resource type="PackedScene" uid="uid://bxsdfk2jb4wm0" path="res://scenes/selection_component/selection_component.tscn" id="2_wipjp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wipjp"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6wgx"]
+atlas = ExtResource("1_s225x")
+region = Rect2(0, 672, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtxl4"]
+atlas = ExtResource("1_s225x")
+region = Rect2(64, 672, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xyr5v"]
+atlas = ExtResource("1_s225x")
+region = Rect2(128, 672, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6f02"]
+atlas = ExtResource("1_s225x")
+region = Rect2(192, 672, 64, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_y03ik"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6wgx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xtxl4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xyr5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6f02")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Woodcutter2" type="CharacterBody2D"]
+script = ExtResource("1_c6wgx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_wipjp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_y03ik")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="FocusHitbox" type="Control" parent="AnimatedSprite2D"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -24.0
+offset_right = -32.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SelectionComponent" parent="AnimatedSprite2D/FocusHitbox" instance=ExtResource("2_wipjp")]
+layout_mode = 1
+focus_mode = 2
+pulse_distance = 2.0
+pulse_speed = 0.4
+trans_type = 9
+
+[node name="ReferenceRect" type="ReferenceRect" parent="AnimatedSprite2D"]
+visible = false
+offset_left = -20.0
+offset_top = -12.0
+offset_right = 20.0
+offset_bottom = 28.0
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)

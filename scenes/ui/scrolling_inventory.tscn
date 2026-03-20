@@ -1,0 +1,176 @@
+[gd_scene load_steps=6 format=3 uid="uid://dquqf1x640tux"]
+
+[ext_resource type="Script" uid="uid://duitjl7w4xhqn" path="res://scenes/ui/inventory_grid.gd" id="1_chl42"]
+[ext_resource type="PackedScene" uid="uid://bgogyjesc1tj7" path="res://scenes/ui/inventory_slot.tscn" id="2_ofi5j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kscix"]
+bg_color = Color(0.4006977, 0.40069774, 0.40069756, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.29607114, 0.53165066, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4tljy"]
+bg_color = Color(0.4006977, 0.40069774, 0.40069756, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.29607114, 0.53165066, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tb25m"]
+bg_color = Color(0.4006977, 0.40069774, 0.40069756, 1)
+border_width_left = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.29607114, 0.53165066, 0, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="ScrollingInventory" type="CanvasLayer"]
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(156, 264)
+offset_right = 156.0
+offset_bottom = 228.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainer/ScrollContainer/MarginContainer"]
+layout_mode = 2
+columns = 4
+script = ExtResource("1_chl42")
+slot_scene = ExtResource("2_ofi5j")
+columns_count = 4
+debug_cur_items_held = 28
+
+[node name="InventorySlot" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238677" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238678" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238679" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238680" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238681" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238682" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238683" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238684" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238685" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238686" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238687" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238688" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238689" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238690" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238691" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238692" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238693" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238694" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@238695" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kscix")
+
+[node name="@PanelContainer@253757" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4tljy")
+
+[node name="@PanelContainer@253758" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4tljy")
+
+[node name="@PanelContainer@253759" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4tljy")
+
+[node name="@PanelContainer@253760" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4tljy")
+
+[node name="@PanelContainer@259916" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tb25m")
+
+[node name="@PanelContainer@259917" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tb25m")
+
+[node name="@PanelContainer@259918" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tb25m")
+
+[node name="@PanelContainer@259919" parent="PanelContainer/ScrollContainer/MarginContainer/GridContainer" instance=ExtResource("2_ofi5j")]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tb25m")

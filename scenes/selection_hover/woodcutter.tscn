@@ -1,0 +1,141 @@
+[gd_scene load_steps=12 format=3 uid="uid://cgf87dkcxbgky"]
+
+[ext_resource type="Script" uid="uid://pcq5prtcqmro" path="res://scenes/selection_hover/woodcutter.gd" id="1_fnc4g"]
+[ext_resource type="Texture2D" uid="uid://cdfydnttgukbl" path="res://scenes/selection_hover/sprite_sheets/Woodcutter_all.png" id="2_uxbip"]
+[ext_resource type="Script" uid="uid://s2mas82pbdiy" path="res://scenes/selection_hover/selection_hover.gd" id="3_otjrq"]
+[ext_resource type="Texture2D" uid="uid://ccytt32xdh6yn" path="res://scenes/ui/select_corner.png" id="4_02yol"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_an5v4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vr8c"]
+atlas = ExtResource("2_uxbip")
+region = Rect2(0, 672, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ouy8i"]
+atlas = ExtResource("2_uxbip")
+region = Rect2(64, 672, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dql4d"]
+atlas = ExtResource("2_uxbip")
+region = Rect2(128, 672, 64, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_beoen"]
+atlas = ExtResource("2_uxbip")
+region = Rect2(192, 672, 64, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_m2hdg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2vr8c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ouy8i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dql4d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_beoen")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7wafd"]
+
+[node name="Woodcutter" type="CharacterBody2D"]
+script = ExtResource("1_fnc4g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_an5v4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_m2hdg")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="FocusHitbox" type="Control" parent="AnimatedSprite2D"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -52.0
+offset_top = -64.0
+offset_right = -12.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+focus_mode = 2
+
+[node name="Panel" type="Panel" parent="AnimatedSprite2D/FocusHitbox"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7wafd")
+script = ExtResource("3_otjrq")
+
+[node name="TopLeft" type="TextureRect" parent="AnimatedSprite2D/FocusHitbox/Panel"]
+layout_mode = 1
+offset_right = 16.0
+offset_bottom = 16.0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("4_02yol")
+stretch_mode = 2
+
+[node name="TopRight" type="TextureRect" parent="AnimatedSprite2D/FocusHitbox/Panel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_right = 6.0
+offset_bottom = 16.0
+grow_horizontal = 0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("4_02yol")
+stretch_mode = 2
+flip_h = true
+
+[node name="BottomLeft" type="TextureRect" parent="AnimatedSprite2D/FocusHitbox/Panel"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -4.0
+offset_right = 16.0
+offset_bottom = 12.0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("4_02yol")
+flip_v = true
+
+[node name="BottomRight" type="TextureRect" parent="AnimatedSprite2D/FocusHitbox/Panel"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -4.0
+offset_right = 6.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("4_02yol")
+flip_h = true
+flip_v = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
